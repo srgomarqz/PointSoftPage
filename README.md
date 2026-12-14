@@ -1,18 +1,13 @@
-# PointSoft
+# PointSoft · Sitio web informativo
 
-Sistema de punto de venta (POS) web para pequeños negocios, hecho con React + Vite.
+Landing page de PointSoft, software de punto de venta e inventario. HTML, CSS y JavaScript sin frameworks, empaquetado con Vite.
 
-## Funciones
+## Secciones
 
-- **Inicio**: ventas del día, tickets, ticket promedio, gráfica de 7 días, productos más vendidos y alertas de stock bajo.
-- **Vender**: catálogo con búsqueda por nombre/SKU y categorías, carrito, descuentos, IVA incluido, cobro en efectivo (con cambio), tarjeta o transferencia, y ticket imprimible.
-- **Ventas**: historial filtrable por fecha y método de pago, detalle de ticket y cancelación (devuelve el stock).
-- **Productos**: alta/edición/baja, costos, márgenes, stock mínimo y ajustes de entrada/salida.
-- **Clientes**: directorio con historial de compras y total gastado.
-- **Reportes**: ventas, utilidad bruta, IVA, desglose por método de pago, categoría y hora.
-- **Configuración**: datos del negocio, tasa de IVA, pie del ticket, respaldo JSON y restablecer demo.
+Encabezado con menú móvil · Hero con maqueta del sistema · Beneficios · Funciones (punto de venta, pagos, inventario, reportes y más) · Tipos de negocio (pestañas) · Precios con cambio mensual/anual · Testimonios · Soporte · Preguntas frecuentes · Llamado a la acción con formulario · Pie de página.
 
-Los datos se guardan en `localStorage` del navegador (incluye datos de demostración).
+> Los precios y testimonios son **de ejemplo**: reemplázalos con datos reales antes de publicar.
+> El formulario de registro solo valida el correo en el navegador; conéctalo a tu backend o servicio de correo.
 
 ## Desarrollo
 
@@ -21,3 +16,6 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build    # genera dist/
 ```
+
+Al subir a GitHub, el flujo `.github/workflows/deploy.yml` publica el sitio en GitHub Pages en cada push a `main`
+(actívalo en Settings → Pages → Source: GitHub Actions).
