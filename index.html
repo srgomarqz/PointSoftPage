@@ -3,408 +3,374 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PointSoft · Punto de venta e inventario para tu negocio</title>
-    <meta name="description" content="PointSoft es el sistema de punto de venta en la nube para vender, controlar tu inventario y entender tu negocio desde cualquier dispositivo." />
+    <title>PointSoft · Punto de venta, inventario y facturación para tu negocio</title>
+    <meta name="description" content="PointSoft es el punto de venta en la nube para vender, controlar inventario, facturar CFDI 4.0 y fidelizar clientes desde cualquier dispositivo. Empieza gratis." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <div class="topbar">
+      <div class="container">Nuevo: facturación CFDI 4.0 y factura global incluidas en el plan Pro. <a href="#precios">Ver planes →</a></div>
+    </div>
+
     <!-- Encabezado -->
     <header class="nav" id="top">
       <div class="container nav-inner">
-        <a href="#top" class="logo" aria-label="PointSoft inicio">
-          <span class="logo-mark"></span> PointSoft
-        </a>
+        <a href="#top" class="logo" aria-label="PointSoft inicio"><span class="logo-mark">P</span>PointSoft</a>
         <nav class="nav-links" id="nav-links">
+          <a href="#productos">Productos</a>
           <a href="#funciones">Funciones</a>
           <a href="#negocios">Negocios</a>
           <a href="#precios">Precios</a>
-          <a href="#soporte">Soporte</a>
-          <a href="#faq">Preguntas</a>
+          <a href="#hardware">Hardware</a>
+          <a href="#faq">Ayuda</a>
+          <a href="#contacto" class="only-mobile">Iniciar sesión</a>
         </nav>
         <div class="nav-cta">
           <a href="#contacto" class="btn ghost">Iniciar sesión</a>
-          <a href="#contacto" class="btn primary">Prueba gratis</a>
+          <a href="#contacto" class="btn primary">Probar gratis</a>
         </div>
-        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
           <span></span><span></span><span></span>
         </button>
       </div>
     </header>
 
     <main>
-      <!-- Hero -->
+      <!-- Hero con demo interactiva -->
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy reveal">
-            <span class="eyebrow">Punto de venta en la nube</span>
-            <h1>Vende, controla tu inventario y haz crecer tu negocio <span class="hl">desde un solo lugar</span></h1>
+            <span class="eyebrow">Punto de venta en la nube · Hecho para México</span>
+            <h1>El sistema para <span class="hl">vender más</span> y controlar todo tu negocio</h1>
             <p class="lead">
-              PointSoft convierte tu computadora, tablet o celular en una caja registradora completa.
-              Cobra en segundos, recibe alertas de stock y consulta tus ventas en tiempo real, estés donde estés.
+              Cobra en segundos, controla tu inventario en todas tus sucursales, factura CFDI 4.0 y premia a tus clientes frecuentes.
+              Funciona en computadora, tablet y celular, incluso sin internet.
             </p>
             <div class="hero-actions">
-              <a href="#contacto" class="btn primary lg">Empieza gratis 14 días</a>
-              <a href="#funciones" class="btn ghost lg">Ver funciones</a>
+              <a href="#contacto" class="btn primary lg">Empieza gratis</a>
+              <a href="#demo" class="btn ghost lg" id="try-demo">Prueba la caja aquí ↓</a>
             </div>
             <ul class="hero-checks">
+              <li>Plan gratuito para siempre</li>
               <li>Sin tarjeta de crédito</li>
-              <li>Configuración en minutos</li>
-              <li>Soporte en español</li>
+              <li>Soporte por WhatsApp</li>
             </ul>
+            <div class="rating">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span>Calificación promedio <b>4.8</b> de nuestros usuarios <small>(ejemplo)</small></span>
+            </div>
           </div>
 
-          <!-- Mockup ilustrativo del sistema, hecho con HTML/CSS -->
-          <div class="hero-visual reveal" aria-hidden="true">
+          <!-- Mini punto de venta funcional -->
+          <div class="hero-visual reveal" id="demo">
             <div class="device">
-              <div class="device-bar"><i></i><i></i><i></i></div>
+              <div class="device-bar"><i></i><i></i><i></i><span>Caja 1 · Sucursal Centro</span></div>
               <div class="device-screen">
-                <div class="mock-catalog">
-                  <div class="mock-search">Buscar producto…</div>
-                  <div class="mock-tiles">
-                    <div class="tile"><b>Café latte</b><span>$48</span></div>
-                    <div class="tile"><b>Croissant</b><span>$32</span></div>
-                    <div class="tile active"><b>Sándwich</b><span>$75</span></div>
-                    <div class="tile"><b>Té chai</b><span>$42</span></div>
-                    <div class="tile"><b>Muffin</b><span>$38</span></div>
-                    <div class="tile"><b>Agua</b><span>$22</span></div>
+                <div class="pos-catalog">
+                  <input class="pos-search" id="pos-search" type="search" placeholder="Buscar producto…" aria-label="Buscar producto" />
+                  <div class="pos-cats" id="pos-cats"></div>
+                  <div class="pos-tiles" id="pos-tiles"></div>
+                </div>
+                <div class="pos-cart">
+                  <div class="pos-cart-head"><b>Venta actual</b><button id="pos-clear" class="link">Vaciar</button></div>
+                  <ul class="pos-lines" id="pos-lines"></ul>
+                  <div class="pos-sum">
+                    <div><span>Subtotal</span><span id="pos-sub">$0.00</span></div>
+                    <div><span>IVA 16%</span><span id="pos-iva">$0.00</span></div>
+                    <div class="total"><span>Total</span><span id="pos-total">$0.00</span></div>
+                  </div>
+                  <div class="pos-pay">
+                    <button data-pay="Efectivo">Efectivo</button>
+                    <button data-pay="Tarjeta">Tarjeta</button>
+                    <button data-pay="Transferencia">Transf.</button>
                   </div>
                 </div>
-                <div class="mock-cart">
-                  <b>Venta actual</b>
-                  <div class="line"><span>2 × Café latte</span><span>$96</span></div>
-                  <div class="line"><span>1 × Sándwich</span><span>$75</span></div>
-                  <div class="line"><span>1 × Croissant</span><span>$32</span></div>
-                  <div class="line total"><span>Total</span><span>$203</span></div>
-                  <div class="mock-pay">Cobrar</div>
+                <div class="pos-ticket" id="pos-ticket" hidden>
+                  <div class="ticket">
+                    <b>¡Venta registrada!</b>
+                    <p id="ticket-body"></p>
+                    <div class="ticket-actions">
+                      <span class="chip">Enviar por WhatsApp</span>
+                      <span class="chip">Facturar</span>
+                    </div>
+                    <button class="btn primary" id="pos-new">Nueva venta</button>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="float-card fc-1">
-              <span class="fc-label">Ventas de hoy</span>
-              <strong>$12,480</strong>
-              <span class="fc-up">▲ 18% vs ayer</span>
-            </div>
-            <div class="float-card fc-2">
-              <span class="dot warn"></span>
-              <div><strong>Stock bajo</strong><span class="fc-label">Muffin · quedan 4</span></div>
-            </div>
+            <p class="demo-note">Demostración interactiva: toca productos, cobra y mira el ticket.</p>
           </div>
         </div>
       </section>
 
-      <!-- Beneficios rápidos -->
+      <!-- Franja de cifras -->
       <section class="strip">
         <div class="container strip-grid">
-          <div class="reveal"><strong>En la nube</strong><span>Tu información respaldada y disponible en cualquier dispositivo</span></div>
-          <div class="reveal"><strong>Funciona sin internet</strong><span>Sigue vendiendo y se sincroniza al reconectar</span></div>
-          <div class="reveal"><strong>Multisucursal</strong><span>Administra todas tus tiendas con una sola cuenta</span></div>
-          <div class="reveal"><strong>Facturación</strong><span>Emite facturas electrónicas desde cada venta</span></div>
+          <div><b>3 seg</b><span>para cobrar una venta</span></div>
+          <div><b>100%</b><span>funcional sin internet</span></div>
+          <div><b>CFDI 4.0</b><span>facturas desde la caja</span></div>
+          <div><b>Ilimitadas</b><span>sucursales y almacenes</span></div>
         </div>
       </section>
 
-      <!-- Funciones -->
-      <section class="section" id="funciones">
+      <!-- Ecosistema de apps -->
+      <section class="section" id="productos">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Una plataforma, todo conectado</span>
+            <h2>Cuatro apps que trabajan juntas</h2>
+            <p>Lo que vendes en la caja se refleja al instante en tu panel, en la cocina y en la pantalla de tu cliente.</p>
+          </div>
+          <div class="apps-grid">
+            <article class="app-card reveal">
+              <div class="app-ico c1">🧾</div>
+              <h3>PointSoft Caja</h3>
+              <p>El punto de venta para tablet, celular o PC. Cobra, aplica descuentos, divide cuentas y emite tickets.</p>
+              <span class="tag">Gratis</span>
+            </article>
+            <article class="app-card reveal">
+              <div class="app-ico c2">📊</div>
+              <h3>Panel de control</h3>
+              <p>Administra productos, inventario, empleados y reportes desde el navegador, estés donde estés.</p>
+              <span class="tag">Gratis</span>
+            </article>
+            <article class="app-card reveal">
+              <div class="app-ico c3">👩‍🍳</div>
+              <h3>Pantalla de cocina</h3>
+              <p>Las comandas llegan directo a la cocina o barra, ordenadas por tiempo. Adiós a los papelitos.</p>
+              <span class="tag">Restaurantes</span>
+            </article>
+            <article class="app-card reveal">
+              <div class="app-ico c4">🖥️</div>
+              <h3>Pantalla para clientes</h3>
+              <p>Tu cliente ve lo que compra, el total y sus puntos de lealtad mientras le cobras.</p>
+              <span class="tag">Gratis</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Funciones por módulo -->
+      <section class="section alt" id="funciones">
         <div class="container">
           <div class="section-head reveal">
             <span class="eyebrow">Funciones</span>
-            <h2>Todo lo que tu negocio necesita para vender mejor</h2>
-            <p>Herramientas pensadas para el día a día del mostrador, sin complicaciones ni equipos caros.</p>
+            <h2>Todo lo que necesitas en un solo sistema</h2>
           </div>
+          <div class="tabs" role="tablist" id="feature-tabs"></div>
+          <div class="feature-panel reveal" id="feature-panel"></div>
 
-          <div class="feature reveal">
-            <div class="feature-copy">
-              <span class="feature-tag">Punto de venta</span>
-              <h3>Cobra en segundos, en cualquier dispositivo</h3>
-              <ul class="checks">
-                <li>Busca por nombre, categoría o escanea el código de barras</li>
-                <li>Aplica descuentos, divide cuentas y procesa devoluciones</li>
-                <li>Tickets impresos, por correo o por WhatsApp</li>
-                <li>Conecta impresora, lector de códigos y cajón de dinero</li>
-              </ul>
-            </div>
-            <div class="feature-art art-pos">
-              <div class="receipt">
-                <b>Mi Cafetería</b>
-                <span>Folio #1068</span>
-                <hr />
-                <p><span>2 × Café latte</span><span>$96.00</span></p>
-                <p><span>1 × Croissant</span><span>$32.00</span></p>
-                <hr />
-                <p class="t"><span>Total</span><span>$128.00</span></p>
-                <span class="thanks">¡Gracias por su compra!</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="feature reverse reveal">
-            <div class="feature-copy">
-              <span class="feature-tag">Pagos</span>
-              <h3>Acepta todas las formas de pago</h3>
-              <ul class="checks">
-                <li>Efectivo con cálculo automático de cambio</li>
-                <li>Tarjetas de crédito y débito con tu terminal</li>
-                <li>Transferencias y pagos con código QR</li>
-                <li>Pagos mixtos en una misma venta</li>
-              </ul>
-            </div>
-            <div class="feature-art art-pay">
-              <div class="pay-chip">💵 Efectivo</div>
-              <div class="pay-chip">💳 Tarjeta</div>
-              <div class="pay-chip">🏦 Transferencia</div>
-              <div class="pay-chip">📱 QR</div>
-            </div>
-          </div>
-
-          <div class="feature reveal">
-            <div class="feature-copy">
-              <span class="feature-tag">Inventario</span>
-              <h3>Nunca te quedes sin existencias</h3>
-              <ul class="checks">
-                <li>Stock actualizado en tiempo real con cada venta</li>
-                <li>Alertas automáticas cuando un producto está por agotarse</li>
-                <li>Órdenes de compra a proveedores y recepción de mercancía</li>
-                <li>Traspasos entre sucursales y etiquetas con código de barras</li>
-              </ul>
-            </div>
-            <div class="feature-art art-inv">
-              <div class="inv-row"><span>Café en grano</span><div class="inv-bar"><i style="width:82%"></i></div><b>41</b></div>
-              <div class="inv-row"><span>Croissant</span><div class="inv-bar"><i style="width:60%"></i></div><b>30</b></div>
-              <div class="inv-row warn"><span>Refresco lata</span><div class="inv-bar"><i style="width:14%"></i></div><b>6</b></div>
-              <div class="inv-row danger"><span>Taza cerámica</span><div class="inv-bar"><i style="width:6%"></i></div><b>3</b></div>
-            </div>
-          </div>
-
-          <div class="feature reverse reveal">
-            <div class="feature-copy">
-              <span class="feature-tag">Reportes</span>
-              <h3>Decide con datos, no con corazonadas</h3>
-              <ul class="checks">
-                <li>Ventas, utilidad y ticket promedio al instante</li>
-                <li>Productos y categorías más vendidos</li>
-                <li>Horas pico y comparativos por sucursal</li>
-                <li>Exporta todo a Excel con un clic</li>
-              </ul>
-            </div>
-            <div class="feature-art art-chart">
-              <div class="chart">
-                <i style="height:38%"></i><i style="height:55%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:88%"></i><i class="hi" style="height:96%"></i>
-              </div>
-              <div class="chart-labels"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-            </div>
-          </div>
-
-          <div class="mini-grid">
-            <article class="mini reveal">
-              <div class="mini-icon">👥</div>
-              <h4>Clientes y lealtad</h4>
-              <p>Guarda el historial de cada cliente, crea programas de puntos y convierte compradores ocasionales en frecuentes.</p>
-            </article>
-            <article class="mini reveal">
-              <div class="mini-icon">🧑‍💼</div>
-              <h4>Empleados</h4>
-              <p>Permisos por rol, control de entradas y salidas, comisiones y ventas por vendedor.</p>
-            </article>
-            <article class="mini reveal">
-              <div class="mini-icon">🏪</div>
-              <h4>Varias sucursales</h4>
-              <p>Compara el rendimiento de tus tiendas y comparte catálogo, precios y clientes entre ellas.</p>
-            </article>
-            <article class="mini reveal">
-              <div class="mini-icon">🧾</div>
-              <h4>Facturación electrónica</h4>
-              <p>Genera facturas desde la venta o deja que tus clientes se autofacturen con su ticket.</p>
-            </article>
-            <article class="mini reveal">
-              <div class="mini-icon">🛒</div>
-              <h4>Tienda en línea</h4>
-              <p>Publica tu catálogo y recibe pedidos con el mismo inventario de tu tienda física.</p>
-            </article>
-            <article class="mini reveal">
-              <div class="mini-icon">🔌</div>
-              <h4>Integraciones</h4>
-              <p>Conecta contabilidad, comercio electrónico y otras apps, o crea las tuyas con nuestra API.</p>
-            </article>
+          <div class="mini-features">
+            <div>📦 Variantes y kits</div><div>🏷️ Etiquetas con código de barras</div>
+            <div>🔁 Traspasos entre sucursales</div><div>📅 Lotes y caducidades</div>
+            <div>💳 Ventas a crédito y apartados</div><div>💵 Cortes de caja</div>
+            <div>📲 Tickets por WhatsApp</div><div>🌐 Tienda en línea sincronizada</div>
+            <div>🧑‍💼 Permisos por empleado</div><div>📤 Exportar a Excel</div>
+            <div>📶 Modo sin conexión</div><div>🔌 API e integraciones</div>
           </div>
         </div>
       </section>
 
       <!-- Tipos de negocio -->
-      <section class="section alt" id="negocios">
+      <section class="section" id="negocios">
         <div class="container">
           <div class="section-head reveal">
             <span class="eyebrow">Para tu giro</span>
-            <h2>Se adapta a la forma en que trabajas</h2>
+            <h2>Hecho para negocios como el tuyo</h2>
+            <p>Elige tu tipo de negocio y descubre cómo te ayuda PointSoft.</p>
           </div>
-          <div class="tabs reveal" role="tablist">
-            <button class="tab active" role="tab" data-tab="retail">Tiendas y comercios</button>
-            <button class="tab" role="tab" data-tab="food">Restaurantes y cafeterías</button>
-            <button class="tab" role="tab" data-tab="services">Servicios</button>
-          </div>
-          <div class="tab-panel active" id="tab-retail">
-            <div class="biz-copy">
-              <h3>Abarrotes, ropa, ferreterías, papelerías, farmacias…</h3>
-              <p>Maneja miles de productos con variantes (talla, color, presentación), vende a granel y controla tu inventario por sucursal.</p>
-            </div>
-            <ul class="biz-list"><li>Variantes y kits</li><li>Venta a granel</li><li>Lector de código de barras</li><li>Listas de precios mayoreo/menudeo</li></ul>
-          </div>
-          <div class="tab-panel" id="tab-food">
-            <div class="biz-copy">
-              <h3>Cafeterías, taquerías, panaderías, bares…</h3>
-              <p>Toma órdenes por mesa, envía comandas a cocina y controla los insumos de cada platillo con recetas.</p>
-            </div>
-            <ul class="biz-list"><li>Mesas y comandas</li><li>Pantalla de cocina</li><li>Modificadores (extra queso, sin azúcar)</li><li>Propinas</li></ul>
-          </div>
-          <div class="tab-panel" id="tab-services">
-            <div class="biz-copy">
-              <h3>Estéticas, talleres, consultorios, lavanderías…</h3>
-              <p>Registra servicios, asigna comisiones por empleado y lleva el historial de cada cliente.</p>
-            </div>
-            <ul class="biz-list"><li>Servicios y productos en un ticket</li><li>Comisiones</li><li>Apartados y anticipos</li><li>Recordatorios a clientes</li></ul>
+          <div class="biz-layout">
+            <div class="biz-groups" id="biz-list"></div>
+            <div class="biz-detail reveal" id="biz-detail"></div>
           </div>
         </div>
       </section>
 
       <!-- Precios -->
-      <section class="section" id="precios">
+      <section class="section alt" id="precios">
         <div class="container">
           <div class="section-head reveal">
             <span class="eyebrow">Precios</span>
-            <h2>Planes simples, sin letras chiquitas</h2>
-            <p>Empieza gratis y cambia de plan cuando tu negocio lo necesite.</p>
-            <div class="billing" role="group" aria-label="Periodo de pago">
-              <button class="active" data-billing="monthly">Mensual</button>
-              <button data-billing="yearly">Anual <em>-20%</em></button>
-            </div>
+            <h2>Empieza gratis. Crece cuando lo necesites.</h2>
+            <p>Precios en pesos mexicanos por sucursal, IVA incluido. Cancela cuando quieras.</p>
           </div>
-          <div class="plans">
+          <div class="billing-toggle" role="group" aria-label="Periodo de pago">
+            <button class="active" data-period="monthly">Mensual</button>
+            <button data-period="yearly">Anual <em>2 meses gratis</em></button>
+          </div>
+          <div class="pricing-grid">
             <article class="plan reveal">
-              <h3>Básico</h3>
-              <p class="plan-desc">Para empezar a vender con orden.</p>
-              <div class="price"><span class="amount" data-monthly="0" data-yearly="0">$0</span><span class="per">MXN / mes</span></div>
-              <a href="#contacto" class="btn ghost block">Comenzar gratis</a>
-              <ul class="checks">
+              <h3>Gratis</h3>
+              <p class="plan-desc">Para empezar a vender hoy.</p>
+              <div class="price"><span class="amount" data-monthly="0" data-yearly="0">$0</span><span class="per">/mes</span></div>
+              <ul>
                 <li>1 sucursal y 1 caja</li>
                 <li>Productos ilimitados</li>
+                <li>Inventario básico</li>
                 <li>Reportes de los últimos 30 días</li>
-                <li>Tickets por correo</li>
+                <li>Pantalla para clientes</li>
               </ul>
+              <a href="#contacto" class="btn ghost block">Crear cuenta</a>
             </article>
             <article class="plan featured reveal">
-              <span class="plan-badge">Más popular</span>
-              <h3>Negocio</h3>
-              <p class="plan-desc">Para negocios que quieren crecer.</p>
-              <div class="price"><span class="amount" data-monthly="399" data-yearly="319">$399</span><span class="per">MXN / mes</span></div>
-              <a href="#contacto" class="btn primary block">Prueba 14 días gratis</a>
-              <ul class="checks">
-                <li>Todo lo del plan Básico</li>
-                <li>Inventario avanzado y proveedores</li>
-                <li>Empleados con permisos</li>
+              <span class="badge">Más popular</span>
+              <h3>Pro</h3>
+              <p class="plan-desc">Para negocios que ya están creciendo.</p>
+              <div class="price"><span class="amount" data-monthly="399" data-yearly="333">$399</span><span class="per">/mes</span></div>
+              <ul>
+                <li>Cajas ilimitadas</li>
+                <li>Facturación CFDI 4.0 y factura global</li>
+                <li>Inventario avanzado y órdenes de compra</li>
                 <li>Historial y reportes ilimitados</li>
-                <li>Facturación electrónica</li>
+                <li>Programa de lealtad y CRM</li>
+                <li>Control de empleados y turnos</li>
               </ul>
+              <a href="#contacto" class="btn primary block">Probar 14 días gratis</a>
             </article>
             <article class="plan reveal">
               <h3>Empresa</h3>
-              <p class="plan-desc">Para cadenas con varias sucursales.</p>
-              <div class="price"><span class="amount" data-monthly="899" data-yearly="719">$899</span><span class="per">MXN / mes</span></div>
-              <a href="#contacto" class="btn ghost block">Hablar con ventas</a>
-              <ul class="checks">
-                <li>Todo lo del plan Negocio</li>
-                <li>Sucursales ilimitadas</li>
-                <li>Traspasos entre tiendas</li>
+              <p class="plan-desc">Para cadenas y franquicias.</p>
+              <div class="price"><span class="amount" data-monthly="899" data-yearly="749">$899</span><span class="per">/mes</span></div>
+              <ul>
+                <li>Todo lo de Pro</li>
+                <li>Multi-sucursal con traspasos</li>
+                <li>Tienda en línea incluida</li>
                 <li>API e integraciones</li>
-                <li>Asesor dedicado</li>
+                <li>Gerente de cuenta dedicado</li>
               </ul>
+              <a href="#contacto" class="btn ghost block">Hablar con ventas</a>
             </article>
           </div>
-          <p class="note">Precios de ejemplo. Ajusta los montos a tus planes reales.</p>
+
+          <h3 class="addons-title">Complementos opcionales</h3>
+          <div class="addons">
+            <div class="addon"><b>Pantalla de cocina</b><span>$149/mes por pantalla</span></div>
+            <div class="addon"><b>Tienda en línea</b><span>$199/mes</span></div>
+            <div class="addon"><b>Timbres extra</b><span>$99 por 100 facturas</span></div>
+            <div class="addon"><b>Sucursal adicional</b><span>Precio del plan por sucursal</span></div>
+          </div>
+
+          <!-- Calculadora -->
+          <div class="calc reveal">
+            <div>
+              <h3>¿Cuánto pagarías?</h3>
+              <p>Ajusta tus sucursales y pantallas de cocina para estimar tu costo mensual en el plan Pro.</p>
+            </div>
+            <div class="calc-controls">
+              <label>Sucursales <output id="calc-branches-out">1</output>
+                <input type="range" id="calc-branches" min="1" max="20" value="1" />
+              </label>
+              <label>Pantallas de cocina <output id="calc-kds-out">0</output>
+                <input type="range" id="calc-kds" min="0" max="10" value="0" />
+              </label>
+            </div>
+            <div class="calc-result">
+              <span>Total estimado</span>
+              <b id="calc-total">$399</b>
+              <small id="calc-note">al mes, pago mensual</small>
+            </div>
+          </div>
+          <p class="fine">Precios de ejemplo. Ajusta las cifras antes de publicar.</p>
         </div>
       </section>
 
-      <!-- Testimonios (contenido de ejemplo: reemplazar con reseñas reales) -->
-      <section class="section alt">
+      <!-- Hardware -->
+      <section class="section" id="hardware">
+        <div class="container hardware">
+          <div class="reveal">
+            <span class="eyebrow">Hardware</span>
+            <h2>Usa el equipo que ya tienes</h2>
+            <p>PointSoft funciona con la mayoría de impresoras, lectores y cajones de dinero del mercado. Si no tienes equipo, te ayudamos a elegir el adecuado.</p>
+            <a href="#contacto" class="btn primary">Cotizar un kit</a>
+          </div>
+          <div class="hw-grid">
+            <div class="hw reveal"><span>💻</span><b>PC, Mac o tablet</b><small>Windows, macOS, Android, iPad</small></div>
+            <div class="hw reveal"><span>🖨️</span><b>Impresora de tickets</b><small>USB, Bluetooth o red, 58 y 80 mm</small></div>
+            <div class="hw reveal"><span>🔦</span><b>Lector de códigos</b><small>USB o inalámbrico, o la cámara del celular</small></div>
+            <div class="hw reveal"><span>🗃️</span><b>Cajón de dinero</b><small>Se abre automáticamente al cobrar</small></div>
+            <div class="hw reveal"><span>⚖️</span><b>Báscula</b><small>Para venta a granel</small></div>
+            <div class="hw reveal"><span>💳</span><b>Terminal de tarjeta</b><small>Cobro integrado con el total de la venta</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonios -->
+      <section class="section alt" id="testimonios">
         <div class="container">
           <div class="section-head reveal">
             <span class="eyebrow">Testimonios</span>
-            <h2>Lo que dicen nuestros clientes</h2>
+            <h2>Negocios que ya venden con PointSoft</h2>
           </div>
-          <div class="quotes">
-            <figure class="quote reveal">
-              <blockquote>“Antes cuadrábamos la caja a mano. Ahora al cerrar ya sabemos cuánto vendimos y qué hay que pedir.”</blockquote>
-              <figcaption><span class="avatar">C</span><div><b>Cafetería de ejemplo</b><span>Guadalajara</span></div></figcaption>
-            </figure>
-            <figure class="quote reveal">
-              <blockquote>“Tengo dos tiendas y desde el celular veo cómo va cada una. Me ahorra muchas vueltas.”</blockquote>
-              <figcaption><span class="avatar">B</span><div><b>Boutique de ejemplo</b><span>Monterrey</span></div></figcaption>
-            </figure>
-            <figure class="quote reveal">
-              <blockquote>“Las alertas de stock bajo nos ayudaron a dejar de perder ventas por falta de producto.”</blockquote>
-              <figcaption><span class="avatar">F</span><div><b>Ferretería de ejemplo</b><span>Puebla</span></div></figcaption>
-            </figure>
+          <div class="slider" id="slider">
+            <div class="slides" id="slides">
+              <figure class="quote">
+                <blockquote>“Antes cerrábamos caja en una hora. Ahora el corte sale solo y sé exactamente qué se vendió en cada turno.”</blockquote>
+                <figcaption><span class="avatar">MR</span><b>María R.</b> · Cafetería, Guadalajara</figcaption>
+              </figure>
+              <figure class="quote">
+                <blockquote>“Tengo tres ferreterías y por fin veo el inventario de todas desde el celular. Los traspasos me ahorran muchísimo.”</blockquote>
+                <figcaption><span class="avatar">JL</span><b>Jorge L.</b> · Ferretería, Monterrey</figcaption>
+              </figure>
+              <figure class="quote">
+                <blockquote>“Mis clientas acumulan puntos y regresan más seguido. La facturación desde la caja fue lo que me convenció.”</blockquote>
+                <figcaption><span class="avatar">AP</span><b>Ana P.</b> · Boutique, Puebla</figcaption>
+              </figure>
+            </div>
+            <div class="slider-dots" id="slider-dots"></div>
           </div>
-          <p class="note">Testimonios ilustrativos. Sustitúyelos por reseñas reales de tus clientes.</p>
+          <p class="fine center">Testimonios de ejemplo. Sustitúyelos por reseñas reales.</p>
         </div>
       </section>
 
       <!-- Soporte -->
       <section class="section" id="soporte">
-        <div class="container">
-          <div class="section-head reveal">
-            <span class="eyebrow">Soporte</span>
-            <h2>Te acompañamos en cada paso</h2>
-          </div>
-          <div class="support">
-            <article class="reveal"><div class="mini-icon">💬</div><h4>Chat y WhatsApp</h4><p>Resolvemos tus dudas por chat todos los días, con personas reales.</p></article>
-            <article class="reveal"><div class="mini-icon">📚</div><h4>Centro de ayuda</h4><p>Guías paso a paso y videos para configurar y sacarle provecho al sistema.</p></article>
-            <article class="reveal"><div class="mini-icon">🎓</div><h4>Capacitación</h4><p>Sesiones en línea para ti y tu equipo al comenzar.</p></article>
-          </div>
+        <div class="container support">
+          <div class="support-card reveal"><span>💬</span><h3>WhatsApp y chat</h3><p>Personas reales te responden en minutos, de lunes a domingo.</p></div>
+          <div class="support-card reveal"><span>📚</span><h3>Centro de ayuda</h3><p>Guías paso a paso y videos para configurar tu negocio solo.</p></div>
+          <div class="support-card reveal"><span>🚀</span><h3>Arranque guiado</h3><p>Importamos tus productos desde Excel y te dejamos vendiendo el mismo día.</p></div>
         </div>
       </section>
 
-      <!-- FAQ -->
+      <!-- Preguntas frecuentes -->
       <section class="section alt" id="faq">
         <div class="container narrow">
           <div class="section-head reveal">
-            <span class="eyebrow">Preguntas frecuentes</span>
-            <h2>¿Tienes dudas?</h2>
+            <span class="eyebrow">Ayuda</span>
+            <h2>Preguntas frecuentes</h2>
           </div>
           <div class="faq">
-            <details class="reveal">
-              <summary>¿Necesito comprar un equipo especial?</summary>
-              <p>No. PointSoft funciona en el navegador de tu computadora, tablet o celular. Si quieres, puedes conectar impresora de tickets, lector de códigos de barras y cajón de dinero.</p>
-            </details>
-            <details class="reveal">
-              <summary>¿Qué pasa si se va el internet?</summary>
-              <p>Puedes seguir vendiendo. Las ventas se guardan en el dispositivo y se sincronizan automáticamente cuando vuelve la conexión.</p>
-            </details>
-            <details class="reveal">
-              <summary>¿Puedo importar mis productos?</summary>
-              <p>Sí. Sube tu catálogo desde un archivo de Excel o CSV y en minutos tendrás tu inventario listo.</p>
-            </details>
-            <details class="reveal">
-              <summary>¿Hay plazo forzoso?</summary>
-              <p>No. Pagas mes a mes y puedes cancelar cuando quieras. El plan anual tiene descuento.</p>
-            </details>
-            <details class="reveal">
-              <summary>¿Mi información está segura?</summary>
-              <p>Tus datos viajan cifrados y se respaldan automáticamente en la nube. Solo tú y tu equipo autorizado tienen acceso.</p>
-            </details>
+            <details><summary>¿De verdad hay un plan gratis?</summary><p>Sí. El plan Gratis no vence y te permite vender con una caja, productos ilimitados e inventario básico. Solo pagas si necesitas funciones avanzadas o más cajas.</p></details>
+            <details><summary>¿En qué dispositivos funciona?</summary><p>En computadoras con Windows o macOS desde el navegador, en tablets y celulares Android y en iPad o iPhone. Puedes usar varios dispositivos al mismo tiempo.</p></details>
+            <details><summary>¿Qué pasa si se va el internet?</summary><p>Sigues vendiendo. Las ventas se guardan en el dispositivo y se sincronizan automáticamente cuando vuelve la conexión.</p></details>
+            <details><summary>¿Puedo facturar desde la caja?</summary><p>Sí, en los planes Pro y Empresa emites CFDI 4.0, facturas globales y tus clientes pueden autofacturarse con el código de su ticket.</p></details>
+            <details><summary>¿Cómo funciona el programa de lealtad?</summary><p>Defines cuántos puntos gana el cliente por cada compra. Los puntos se acumulan con su teléfono o correo y los canjea como descuento en su siguiente visita.</p></details>
+            <details><summary>¿Puedo migrar mis productos?</summary><p>Sí. Importa tu catálogo desde una hoja de Excel o CSV, o pídele a soporte que lo haga por ti sin costo.</p></details>
           </div>
         </div>
       </section>
 
-      <!-- CTA / contacto -->
+      <!-- CTA / Registro -->
       <section class="cta" id="contacto">
         <div class="container cta-inner reveal">
           <div>
-            <h2>Empieza a vender con PointSoft hoy</h2>
-            <p>Crea tu cuenta gratis y configura tu negocio en menos de 10 minutos.</p>
+            <h2>Empieza a vender hoy mismo</h2>
+            <p>Crea tu cuenta gratis en menos de 2 minutos. Sin tarjeta, sin contratos.</p>
           </div>
-          <form class="cta-form" id="cta-form" novalidate>
-            <label class="sr-only" for="email">Correo electrónico</label>
-            <input id="email" type="email" placeholder="tu@correo.com" required />
-            <button class="btn light lg" type="submit">Crear cuenta gratis</button>
+          <form class="signup" id="signup" novalidate>
+            <input type="text" name="negocio" placeholder="Nombre de tu negocio" aria-label="Nombre de tu negocio" />
+            <input type="email" name="email" placeholder="tu@correo.com" aria-label="Correo electrónico" required />
+            <select name="giro" aria-label="Tipo de negocio">
+              <option value="">Tipo de negocio</option>
+              <option>Restaurante o cafetería</option>
+              <option>Abarrotes o minisúper</option>
+              <option>Ropa y calzado</option>
+              <option>Ferretería</option>
+              <option>Farmacia</option>
+              <option>Belleza y servicios</option>
+              <option>Otro</option>
+            </select>
+            <button class="btn primary lg" type="submit">Crear cuenta gratis</button>
             <p class="form-msg" id="form-msg" role="status"></p>
           </form>
         </div>
@@ -414,14 +380,17 @@
     <footer class="footer">
       <div class="container footer-grid">
         <div>
-          <a href="#top" class="logo"><span class="logo-mark"></span> PointSoft</a>
-          <p>Software de punto de venta e inventario para pequeños y medianos negocios.</p>
+          <a href="#top" class="logo light"><span class="logo-mark">P</span>PointSoft</a>
+          <p>Punto de venta, inventario y facturación en la nube para negocios en México y Latinoamérica.</p>
         </div>
-        <div><h5>Producto</h5><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#negocios">Tipos de negocio</a></div>
-        <div><h5>Ayuda</h5><a href="#soporte">Soporte</a><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto</a></div>
-        <div><h5>Legal</h5><a href="#">Términos de uso</a><a href="#">Aviso de privacidad</a></div>
+        <div><h4>Producto</h4><a href="#productos">Apps</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#hardware">Hardware</a></div>
+        <div><h4>Negocios</h4><a href="#negocios">Restaurantes</a><a href="#negocios">Abarrotes</a><a href="#negocios">Ropa y calzado</a><a href="#negocios">Ferreterías</a></div>
+        <div><h4>Soporte</h4><a href="#faq">Preguntas frecuentes</a><a href="#soporte">Centro de ayuda</a><a href="#contacto">Contacto</a></div>
       </div>
-      <div class="container footer-bottom">© <span id="year"></span> PointSoft. Todos los derechos reservados.</div>
+      <div class="container footer-bottom">
+        <span>© <span id="year"></span> PointSoft. Todos los derechos reservados.</span>
+        <span>Aviso de privacidad · Términos</span>
+      </div>
     </footer>
 
     <script type="module" src="/src/main.js"></script>
